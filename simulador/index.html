@@ -299,7 +299,7 @@ th.n,td.n{text-align:right;white-space:nowrap}
   </div>
   <div class="rejilla">
     <div class="caja">
-      <h3>Evolución de tus aciertos</h3>
+      <h3 id="t-evol">Evolución de tus aciertos</h3>
       <div class="leyenda"><span><i style="background:var(--serie)"></i>Cada sesión</span><span><i style="background:var(--placa)"></i>Promedio de las últimas 5</span><span><i style="background:var(--rojo)"></i>Meta 80 %</span></div>
       <div class="fig" id="g-evol"><svg></svg></div>
     </div>
@@ -599,6 +599,7 @@ function pintarPanel(){
   $("#saludo").textContent = foco ? "Avance de " + nom : "Hola, " + nom.split(" ")[0];
   $("#sub-panel").textContent = foco ? foco.correo + (foco.ultima ? " · última práctica " + foco.ultima : "") : "Tu evolución practicando razonamiento abstracto.";
   $("#b-volver").classList.toggle("oculto", !foco);
+  $("#t-evol").textContent = foco ? "Evolución de sus aciertos" : "Evolución de tus aciertos";
   $("#b-practicar-panel").classList.toggle("oculto", !!foco);
   $("#k-resp").textContent = tot;
   const hoyN = I.filter(a=>a[3]===hoy()).length;
