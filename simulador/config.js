@@ -1,7 +1,15 @@
 // Configuración del simulador APPOL PREU.
-// Sin Firebase (null): cada estudiante crea su cuenta con correo y contraseña y su avance se guarda
-// en el navegador que usa. Para que el avance se guarde en la nube y se vea desde cualquier equipo,
-// crea un proyecto gratuito en https://console.firebase.google.com, activa Authentication (correo y
-// contraseña) y Firestore, y pega aquí la configuración web del proyecto, por ejemplo:
-// window.APPOL_FIREBASE = {apiKey: "...", authDomain: "...", projectId: "...", appId: "..."};
-window.APPOL_FIREBASE = null;
+// Proyecto de Firebase: appol-preu-simulador (cuenta docamacho.93@gmail.com).
+// Esta configuración es pública por diseño: la seguridad la dan las reglas de Firestore.
+window.APPOL_FIREBASE = {
+  apiKey: "AIzaSyCIbL-nis0xY--QpkYbPruYsvZG8hW-m8o",
+  authDomain: "appol-preu-simulador.firebaseapp.com",
+  projectId: "appol-preu-simulador",
+  storageBucket: "appol-preu-simulador.firebasestorage.app",
+  messagingSenderId: "771147013711",
+  appId: "1:771147013711:web:34d2c2fcbc46180048943a"
+};
+
+// Correos que pueden abrir el panel del profesor (deben entrar con "Continuar con Google").
+// Si agregas otro, agrégalo también en las reglas de Firestore.
+window.APPOL_PROFES = ["docamacho.93@gmail.com"];

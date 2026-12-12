@@ -203,6 +203,23 @@ th.n,td.n{text-align:right;white-space:nowrap}
 @media(max-width:900px){.examen{grid-template-columns:1fr}.lateral{position:static}}
 @media(max-width:520px){.resp{grid-template-columns:1fr}.resp.letras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Panel del profesor */
+.separa{display:flex;align-items:center;gap:10px;color:var(--suave);font-size:13px}
+.separa::before,.separa::after{content:"";flex:1;height:1px;background:var(--linea2)}
+.buscar{font:15px var(--txt);color:var(--tinta);background:var(--negro);border:1.5px solid var(--linea2);border-radius:999px;padding:9px 16px;min-height:42px;width:min(320px,100%)}
+.buscar:focus{outline:none;border-color:var(--oro)}
+.p-temas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 24px}
+@media(max-width:760px){.p-temas{grid-template-columns:1fr}}
+.p-tabla th{cursor:pointer;white-space:nowrap;user-select:none}
+.p-tabla th[aria-sort]::after{content:" ▾";color:var(--oro)}
+.p-tabla th[aria-sort=ascending]::after{content:" ▴"}
+.p-tabla tbody tr{cursor:pointer;transition:background .15s}
+.p-tabla tbody tr:hover{background:rgba(230,171,46,.07)}
+.p-tabla td small{display:block;color:var(--suave);font-size:12px}
+.pct{display:inline-block;min-width:46px;text-align:center;font-weight:700;border-radius:999px;padding:2px 8px;font-size:13px}
+.pct.a{background:rgba(47,191,113,.15);color:var(--ok)}.pct.m{background:rgba(230,171,46,.15);color:var(--oro-claro)}.pct.b{background:rgba(255,77,69,.15);color:var(--mal)}.pct.n{color:var(--suave)}
+.aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:var(--panel2);border:1px solid var(--rojo);color:var(--tinta);padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100% - 28px)}
+
 /* Resultados */
 .nota-final{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;border-radius:18px;padding:24px;margin-bottom:16px;
  border:1px solid rgba(230,171,46,.4);background:radial-gradient(600px 260px at 0 50%,rgba(230,171,46,.16),transparent 70%),linear-gradient(120deg,#1d1817,#2a0c0a)}
@@ -224,6 +241,7 @@ th.n,td.n{text-align:right;white-space:nowrap}
   <div class="marca"><img src="img/logo.webp" width="48" height="48" alt=""><span>APPOL PREU<small>Simulador de razonamiento abstracto</small></span></div>
   <nav id="nav" class="oculto">
     <span class="quien" id="quien"></span>
+    <button data-v="profe" id="b-profe" class="oculto">Profesor</button>
     <button data-v="panel">Mi avance</button>
     <button data-v="config">Practicar</button>
     <button id="salir">Salir</button>
@@ -258,6 +276,10 @@ th.n,td.n{text-align:right;white-space:nowrap}
       <label>Contraseña<input id="i-clave" name="password" type="password" required minlength="6" autocomplete="current-password"></label>
       <p class="error" id="e-ingreso" role="alert"></p>
       <button class="btn amarillo" id="b-ingreso" type="submit">Entrar</button>
+      <div id="con-google" class="oculto" style="display:grid;gap:12px">
+        <div class="separa"><span>o</span></div>
+        <button class="btn claro" id="b-google" type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>Continuar con Google</button>
+      </div>
       <p class="nota" id="n-modo"></p>
     </form>
   </div>
@@ -267,7 +289,7 @@ th.n,td.n{text-align:right;white-space:nowrap}
 <section id="v-panel" class="oculto">
   <div class="titulo">
     <div><h2 id="saludo">Mi avance</h2><p id="sub-panel">Tu evolución practicando razonamiento abstracto.</p></div>
-    <button class="btn amarillo" data-ir="config">Practicar ahora</button>
+    <div class="herr" style="margin:0"><button class="btn claro oculto" id="b-volver" data-ir="profe">← Volver al panel del profesor</button><button class="btn amarillo" id="b-practicar-panel" data-ir="config">Practicar ahora</button></div>
   </div>
   <div class="kpis">
     <div class="kpi"><small>Preguntas respondidas</small><span class="cifra" id="k-resp">0</span><em id="k-resp2"></em></div>
@@ -354,7 +376,32 @@ th.n,td.n{text-align:right;white-space:nowrap}
   </div>
   <div class="caja"><h3>Revisa cada pregunta</h3><div class="rev" id="rev"></div></div>
 </section>
+
+<section id="v-profe" class="oculto">
+  <div class="titulo">
+    <div><h2>Panel del profesor</h2><p id="p-sub">Avance de todos los estudiantes del simulador.</p></div>
+    <div class="herr" style="margin:0"><button class="btn claro" id="p-recargar">Actualizar</button><button class="btn amarillo" id="p-excel">Descargar Excel</button></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><small>Estudiantes registrados</small><span class="cifra" id="pk-est">—</span><em id="pk-est2"></em></div>
+    <div class="kpi"><small>Activos últimos 7 días</small><span class="cifra" id="pk-act">—</span><em id="pk-act2"></em></div>
+    <div class="kpi"><small>Preguntas respondidas</small><span class="cifra" id="pk-resp">—</span><em id="pk-resp2"></em></div>
+    <div class="kpi"><small>Aciertos del grupo</small><span class="cifra" id="pk-ac">—</span><em id="pk-ac2"></em></div>
+  </div>
+  <div class="caja" style="margin-bottom:16px">
+    <h3>Aciertos del grupo por tema</h3>
+    <div class="leyenda"><span><i style="background:var(--placa)"></i>% de aciertos de todos los estudiantes</span></div>
+    <div id="p-temas" class="p-temas"></div>
+  </div>
+  <div class="caja">
+    <div class="titulo" style="margin-bottom:10px"><h3 style="margin:0">Estudiantes</h3>
+      <input id="p-buscar" class="buscar" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar estudiante"></div>
+    <div style="overflow-x:auto"><table class="p-tabla"><thead><tr id="p-cab"></tr></thead><tbody id="p-filas"></tbody></table></div>
+    <p class="nota" id="p-nota" style="margin-top:10px">Pulsa un estudiante para ver su avance completo. Pulsa un encabezado para ordenar.</p>
+  </div>
+</section>
 </main>
+<div class="aviso oculto" id="aviso" role="status"></div>
 
 <div class="zoom oculto" id="zoom"><img alt="Figura ampliada"></div>
 
@@ -380,6 +427,12 @@ let cfg = {modo:"practica", tema:"todos", nivel:0, cant:20};
 let ex = null;        // examen en curso
 const NUBE = window.APPOL_FIREBASE || null;
 let fb = null;        // {auth, db} si hay Firebase
+let ingresando = false;
+let foco = null;      // alumno que el profesor está viendo
+let alumnos = [];     // datos cargados en el panel del profesor
+const PROFES = (window.APPOL_PROFES || []).map(c => c.toLowerCase());
+const esProfe = () => !!(fb && usuario && PROFES.includes(usuario.correo));
+function avisoNube(t){ const a = $("#aviso"); a.textContent = t; a.classList.remove("oculto"); clearTimeout(a._t); a._t = setTimeout(()=>a.classList.add("oculto"), 6000); }
 
 // ------------------------------------------------------------------ almacenamiento (local o Firebase)
 const Almacen = {
@@ -413,17 +466,39 @@ const Almacen = {
     if(cu.h !== await sha(correo + "|" + clave)) throw new Error("La contraseña no coincide.");
     return {correo, nombre:cu.nombre};
   },
+  async conGoogle(){
+    const c = await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    return {correo:c.user.email.toLowerCase(), nombre:c.user.displayName || c.user.email.split("@")[0], uid:c.user.uid};
+  },
   async cargar(u){
     const vacio = {intentos:[], sesiones:[]};
     if(fb){
       const s = await fb.db.collection("progreso").doc(u.uid).get();
-      return s.exists ? Object.assign(vacio, s.data()) : vacio;
+      const p = s.exists ? Object.assign(vacio, s.data()) : vacio;
+      // si practicó antes en este navegador sin la nube, se suma su avance local
+      const loc = leerLS("appol_prog_" + u.correo, null);
+      if(loc && Array.isArray(loc.intentos) && loc.intentos.length && !loc.subido){
+        const ya = new Set(p.intentos.map(a=>a.join("|")));
+        for(const a of loc.intentos) if(!ya.has(a.join("|"))) p.intentos.push(a);
+        p.sesiones = p.sesiones.concat(loc.sesiones||[]).sort((a,b)=>a.f.localeCompare(b.f));
+        loc.subido = true; guardarLS("appol_prog_" + u.correo, loc); prog = p; usuario = u; await Almacen.guardar();
+      }
+      return p;
     }
     return Object.assign(vacio, leerLS("appol_prog_" + u.correo, {}));
   },
   async guardar(){
     if(!usuario) return;
-    if(fb){ try{ await fb.db.collection("progreso").doc(usuario.uid).set({intentos:prog.intentos, sesiones:prog.sesiones, correo:usuario.correo, nombre:usuario.nombre}); }catch(e){ console.error(e); } return; }
+    if(fb){
+      const I = prog.intentos, temas = {};
+      for(const a of I){ const t = POR_ID.get(a[0])?.tema; if(!t) continue; temas[t] = temas[t] || [0,0]; temas[t][0]++; temas[t][1] += a[1]; }
+      const resumen = {n:I.length, ac:I.filter(a=>a[1]).length, vistos:new Set(I.map(a=>a[0])).size, sesiones:prog.sesiones.length,
+        ultima: I.length ? I.at(-1)[3] : "", dias:new Set(I.map(a=>a[3])).size, temas};
+      try{ await fb.db.collection("progreso").doc(usuario.uid).set({intentos:I, sesiones:prog.sesiones, correo:usuario.correo, nombre:usuario.nombre,
+        resumen, actualizado: firebase.firestore.FieldValue.serverTimestamp()}); }
+      catch(e){ console.error(e); avisoNube("No se pudo guardar tu avance en la nube. Revisa tu conexión."); }
+      return;
+    }
     guardarLS("appol_prog_" + usuario.correo, prog);
   },
   async salir(){ if(fb) try{ await fb.auth.signOut(); }catch(e){} localStorage.removeItem("appol_sesion"); }
@@ -431,11 +506,14 @@ const Almacen = {
 
 // ------------------------------------------------------------------ vistas
 function ver(v){
-  for(const s of ["ingreso","panel","config","examen","result"]) $("#v-"+s).classList.toggle("oculto", s !== v);
+  if(v === "panel_foco"){ v = "panel"; var conFoco = true; }
+  for(const s of ["ingreso","panel","config","examen","result","profe"]) $("#v-"+s).classList.toggle("oculto", s !== v);
   $("main").classList.toggle("oculto", v === "ingreso");
   $("#nav").classList.toggle("oculto", v === "ingreso");
   $$("#nav button[data-v]").forEach(b => b.classList.toggle("activo", b.dataset.v === v));
-  if(v === "panel") pintarPanel();
+  if(v === "panel"){ if(!conFoco) foco = null; pintarPanel(); }
+  if(conFoco) $$("#nav button[data-v]").forEach(b => b.classList.toggle("activo", b.dataset.v === "profe"));
+  if(v === "profe") pintarProfe();
   if(v === "config") pintarConfig();
   window.scrollTo(0,0);
 }
@@ -469,7 +547,7 @@ $$(".pestanas button").forEach(b => b.addEventListener("click", () => {
 $("#f-ingreso").addEventListener("submit", async e => {
   e.preventDefault();
   const correo = $("#i-correo").value.trim().toLowerCase(), clave = $("#i-clave").value, nombre = $("#i-nombre").value.trim();
-  $("#e-ingreso").textContent = ""; $("#b-ingreso").disabled = true;
+  $("#e-ingreso").textContent = ""; $("#b-ingreso").disabled = true; ingresando = true;
   try{
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) throw new Error("Escribe un correo válido.");
     if(clave.length < 6) throw new Error("La contraseña debe tener al menos 6 caracteres.");
@@ -480,23 +558,30 @@ $("#f-ingreso").addEventListener("submit", async e => {
       "auth/user-not-found":"No hay una cuenta con ese correo.","auth/email-already-in-use":"Ya existe una cuenta con ese correo.",
       "auth/weak-password":"La contraseña es muy débil (mínimo 6 caracteres)."}[err.code];
     $("#e-ingreso").textContent = m || err.message || "No se pudo iniciar sesión.";
-  }finally{ $("#b-ingreso").disabled = false; }
+  }finally{ $("#b-ingreso").disabled = false; ingresando = false; }
+});
+$("#b-google").addEventListener("click", async () => {
+  $("#e-ingreso").textContent = ""; ingresando = true;
+  try{ await abrirSesion(await Almacen.conGoogle()); }
+  catch(err){ if(err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") $("#e-ingreso").textContent = "No se pudo entrar con Google. Intenta de nuevo."; }
+  finally{ ingresando = false; }
 });
 async function abrirSesion(u){
   usuario = u;
   prog = await Almacen.cargar(u);
   if(!fb) guardarLS("appol_sesion", {correo:u.correo, nombre:u.nombre});
   $("#quien").textContent = u.nombre + " · " + u.correo;
-  ver("panel");
+  $("#b-profe").classList.toggle("oculto", !esProfe());
+  ver(esProfe() ? "profe" : "panel");
 }
-$("#salir").addEventListener("click", async () => { await Almacen.salir(); usuario = null; prog = null; ex = null; detenerReloj(); ver("ingreso"); });
+$("#salir").addEventListener("click", async () => { await Almacen.salir(); usuario = null; prog = null; foco = null; alumnos = []; ex = null; detenerReloj(); ver("ingreso"); });
 
 // ------------------------------------------------------------------ estadísticas
-function ultimos(){ // último intento por pregunta
-  const m = new Map(); for(const a of prog.intentos) m.set(a[0], a); return m;
+function ultimos(p = prog){ // último intento por pregunta
+  const m = new Map(); for(const a of p.intentos) m.set(a[0], a); return m;
 }
-function racha(){
-  const dias = new Set(prog.intentos.map(a => a[3]));
+function racha(p = prog){
+  const dias = new Set(p.intentos.map(a => a[3]));
   let n = 0; const d = new Date();
   if(!dias.has(hoy())) d.setDate(d.getDate()-1);
   for(;;){ const k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -504,14 +589,18 @@ function racha(){
   return n;
 }
 function pintarPanel(){
-  const I = prog.intentos, tot = I.length, ac = I.filter(a=>a[1]).length;
+  const P = foco ? foco.prog : prog, nom = foco ? foco.nombre : usuario.nombre;
+  const I = P.intentos, tot = I.length, ac = I.filter(a=>a[1]).length;
   const vistos = new Set(I.map(a=>a[0]));
-  $("#saludo").textContent = "Hola, " + usuario.nombre.split(" ")[0];
+  $("#saludo").textContent = foco ? "Avance de " + nom : "Hola, " + nom.split(" ")[0];
+  $("#sub-panel").textContent = foco ? foco.correo + (foco.ultima ? " · última práctica " + foco.ultima : "") : "Tu evolución practicando razonamiento abstracto.";
+  $("#b-volver").classList.toggle("oculto", !foco);
+  $("#b-practicar-panel").classList.toggle("oculto", !!foco);
   $("#k-resp").textContent = tot;
   const hoyN = I.filter(a=>a[3]===hoy()).length;
   $("#k-resp2").textContent = hoyN ? hoyN + " hoy" : "";
   $("#k-ac").textContent = tot ? Math.round(100*ac/tot) + " %" : "—";
-  const S = prog.sesiones;
+  const S = P.sesiones;
   if(S.length >= 2){
     const a = S.at(-1).ac/S.at(-1).n, b = S.at(-2).ac/S.at(-2).n, d = Math.round(100*(a-b));
     $("#k-ac2").textContent = d === 0 ? "igual que la sesión anterior" : (d > 0 ? "▲ " : "▼ ") + Math.abs(d) + " pts vs. sesión anterior";
@@ -520,10 +609,10 @@ function pintarPanel(){
   const total = BANCO ? BANCO.length : 1000;
   $("#k-cob").textContent = Math.round(100*vistos.size/total) + " %";
   $("#k-cob2").textContent = vistos.size + " de " + total + " preguntas vistas";
-  const r = racha(); $("#k-racha").textContent = r; $("#k-racha2").textContent = r ? "¡no la rompas!" : "practica hoy para empezar";
+  const r = racha(P); $("#k-racha").textContent = r; $("#k-racha2").textContent = foco ? "" : (r ? "¡no la rompas!" : "practica hoy para empezar");
   dibujarEvol();
   // por tema
-  const ult = ultimos();
+  const ult = ultimos(P);
   const filas = Object.entries(TEMAS).map(([k, nombre]) => {
     const ids = BANCO.filter(q=>q.tema===k).map(q=>q.id);
     const hechos = I.filter(a => POR_ID.get(a[0])?.tema === k);
@@ -552,7 +641,8 @@ function pintarPanel(){
   // niveles
   $("#niveles").innerHTML = [1,2,3].map(n => { const h = I.filter(a=>POR_ID.get(a[0])?.nivel===n); const p = h.length?Math.round(100*h.filter(a=>a[1]).length/h.length):null;
     return `<div class="tema-fila"><b>${NIVEL[n]}</b><span>${p===null?"sin practicar":p+" % · "+h.length+" resp."}</span><div class="pista"><i class="ac" style="width:${p||0}%"></i></div></div>`; }).join("");
-  $("#n-sync").textContent = fb ? "Tu avance se guarda en la nube: entra con tu correo desde cualquier equipo." :
+  $("#consejo").classList.toggle("oculto", !!foco); $(".herr #b-exportar").parentElement.classList.toggle("oculto", !!fb);
+  $("#n-sync").textContent = foco ? "" : fb ? "Tu avance se guarda en la nube: entra con tu correo desde cualquier equipo." :
     "Tu avance se guarda en este navegador. Para seguir en otro equipo, descárgalo y cárgalo allá.";
 }
 const evolObs = new ResizeObserver(() => { if(!$("#v-panel").classList.contains("oculto")) dibujarEvol(); });
@@ -560,7 +650,7 @@ evolObs.observe($("#g-evol"));
 function dibujarEvol(){
   const s = $("#g-evol svg"), W = s.clientWidth, H = s.clientHeight;
   if(!W) return;
-  const S = prog.sesiones.slice(-30);
+  const S = (foco ? foco.prog : prog).sesiones.slice(-30);
   if(!S.length){ s.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#8d8380" font-size="15">Tu gráfico aparecerá después de tu primera sesión.</text>`; return; }
   const pl = 38, pr = 12, pt = 12, pb = 26, w = W-pl-pr, h = H-pt-pb;
   const x = i => pl + (S.length===1 ? w/2 : i*w/(S.length-1)), y = v => pt + h - v*h/100;
@@ -707,6 +797,68 @@ async function terminar(){
   ver("result");
 }
 
+// ------------------------------------------------------------------ panel del profesor
+let pOrden = {col:"ultima", dir:-1};
+const pct = (a,n) => n ? Math.round(100*a/n) : null;
+const chipPct = p => `<span class="pct ${p===null?"n":p>=70?"a":p>=50?"m":"b"}">${p===null?"—":p+" %"}</span>`;
+function resumenDe(d){
+  const I = d.intentos || [], temas = {};
+  for(const a of I){ const t = POR_ID.get(a[0])?.tema; if(!t) continue; temas[t] = temas[t] || [0,0]; temas[t][0]++; temas[t][1] += a[1]; }
+  return {uid:d.uid, nombre:d.nombre || (d.correo||"").split("@")[0], correo:d.correo || "", n:I.length, ac:I.filter(a=>a[1]).length,
+    vistos:new Set(I.map(a=>a[0])).size, sesiones:(d.sesiones||[]).length, ultima: I.length ? I.at(-1)[3] : "",
+    dias:new Set(I.map(a=>a[3])).size, simu:(d.sesiones||[]).filter(s=>s.modo==="simulacro").map(s=>Math.round(1000*s.ac/s.n)), temas, prog:{intentos:I, sesiones:d.sesiones||[]}};
+}
+async function cargarAlumnos(){
+  $("#p-sub").textContent = "Cargando estudiantes…";
+  try{
+    const snap = await fb.db.collection("progreso").get();
+    alumnos = snap.docs.map(s => resumenDe(Object.assign({uid:s.id}, s.data()))).filter(a => !PROFES.includes(a.correo));
+    $("#p-sub").textContent = "Avance de todos los estudiantes del simulador · actualizado " + new Date().toLocaleTimeString("es-EC",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){ console.error(e); $("#p-sub").textContent = "No se pudieron cargar los estudiantes (" + (e.code||e.message) + ")."; alumnos = []; }
+}
+const P_COLS = [["nombre","Estudiante"],["n","Respondidas"],["pct","Aciertos"],["vistos","Banco visto"],["simu","Mejor simulacro"],["sesiones","Sesiones"],["dias","Días activo"],["ultima","Última práctica"]];
+async function pintarProfe(recargar){
+  if(!esProfe()){ ver("panel"); return; }
+  if(recargar || !alumnos.length) await cargarAlumnos();
+  const A = alumnos, hace7 = new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  const tot = A.reduce((s,a)=>s+a.n,0), ac = A.reduce((s,a)=>s+a.ac,0), act = A.filter(a=>a.ultima && a.ultima >= hace7).length;
+  $("#pk-est").textContent = A.length; $("#pk-est2").textContent = A.filter(a=>a.n===0).length + " aún sin practicar";
+  $("#pk-act").textContent = act; $("#pk-act2").textContent = A.length ? Math.round(100*act/A.length) + " % del grupo" : "";
+  $("#pk-resp").textContent = tot; $("#pk-resp2").textContent = A.length ? Math.round(tot/A.length) + " por estudiante" : "";
+  $("#pk-ac").textContent = tot ? pct(ac,tot) + " %" : "—"; $("#pk-ac2").textContent = "";
+  $("#p-temas").innerHTML = Object.entries(TEMAS).map(([k,n]) => { let r=0,o=0; for(const a of A) if(a.temas[k]){ r+=a.temas[k][0]; o+=a.temas[k][1]; }
+    const p = pct(o,r); return `<div class="tema-fila"><b>${esc(n)}</b><span>${p===null?"sin datos":p+" % · "+r+" resp."}</span><div class="pista"><i class="ac" style="width:${p||0}%"></i></div></div>`; }).join("");
+  $("#p-cab").innerHTML = P_COLS.map(([k,t]) => `<th data-k="${k}" class="${k==="nombre"?"":"n"}" ${pOrden.col===k?`aria-sort="${pOrden.dir>0?"ascending":"descending"}"`:""}>${t}</th>`).join("");
+  pintarFilas();
+}
+function valor(a,k){ return k==="pct" ? (a.n ? a.ac/a.n : -1) : k==="simu" ? (a.simu.length ? Math.max(...a.simu) : -1) : a[k]; }
+function pintarFilas(){
+  const q = $("#p-buscar").value.trim().toLowerCase();
+  const L = alumnos.filter(a => !q || a.nombre.toLowerCase().includes(q) || a.correo.includes(q))
+    .sort((x,y) => { const a = valor(x,pOrden.col), b = valor(y,pOrden.col); return (typeof a === "string" ? a.localeCompare(b) : a-b) * pOrden.dir; });
+  $("#p-filas").innerHTML = L.length ? L.map(a => `<tr data-uid="${esc(a.uid)}" tabindex="0"><td><b>${esc(a.nombre)}</b><small>${esc(a.correo)}</small></td>
+    <td class="n">${a.n}</td><td class="n">${chipPct(pct(a.ac,a.n))}</td><td class="n">${a.vistos}</td>
+    <td class="n">${a.simu.length ? Math.max(...a.simu) + " / 1000" : "—"}</td><td class="n">${a.sesiones}</td><td class="n">${a.dias}</td><td class="n">${a.ultima || "—"}</td></tr>`).join("")
+    : `<tr><td colspan="8" class="vacio">${alumnos.length ? "Ningún estudiante coincide con la búsqueda." : "Todavía no hay estudiantes registrados."}</td></tr>`;
+}
+$("#p-cab").addEventListener("click", e => { const th = e.target.closest("th"); if(!th) return; const k = th.dataset.k;
+  pOrden = {col:k, dir: pOrden.col===k ? -pOrden.dir : (k==="nombre" ? 1 : -1)}; pintarProfe(); });
+$("#p-buscar").addEventListener("input", pintarFilas);
+$("#p-recargar").addEventListener("click", () => pintarProfe(true));
+function abrirAlumno(uid){ const a = alumnos.find(x => x.uid === uid); if(!a) return; foco = a; ver("panel_foco"); }
+$("#p-filas").addEventListener("click", e => { const tr = e.target.closest("tr[data-uid]"); if(tr) abrirAlumno(tr.dataset.uid); });
+$("#p-filas").addEventListener("keydown", e => { const tr = e.target.closest("tr[data-uid]"); if(tr && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); abrirAlumno(tr.dataset.uid); } });
+$("#p-excel").addEventListener("click", () => {
+  const T = Object.entries(TEMAS);
+  const cab = ["Nombre","Correo","Preguntas respondidas","Aciertos","% aciertos","Preguntas distintas vistas","Sesiones","Mejor simulacro (/1000)","Días activo","Última práctica"]
+    .concat(T.map(([k,n]) => "% " + n));
+  const filas = alumnos.map(a => [a.nombre, a.correo, a.n, a.ac, pct(a.ac,a.n) ?? "", a.vistos, a.sesiones, a.simu.length ? Math.max(...a.simu) : "", a.dias, a.ultima]
+    .concat(T.map(([k]) => a.temas[k] ? pct(a.temas[k][1], a.temas[k][0]) : "")));
+  const csv = "\ufeff" + [cab].concat(filas).map(f => f.map(v => '"' + String(v).replace(/"/g,'""') + '"').join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  a.download = "estudiantes_simulador_" + hoy() + ".csv"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+});
+
 // ------------------------------------------------------------------ exportar / importar (modo local)
 $("#b-exportar").addEventListener("click", () => {
   const blob = new Blob([JSON.stringify({correo:usuario.correo, nombre:usuario.nombre, prog})], {type:"application/json"});
@@ -729,11 +881,12 @@ $("#i-importar").addEventListener("change", async e => {
 
 // ------------------------------------------------------------------ arranque
 (async () => {
-  $("#n-modo").textContent = NUBE ? "Tu avance se guarda en la nube con tu cuenta." :
+  $("#con-google").classList.toggle("oculto", !NUBE);
+  $("#n-modo").textContent = NUBE ? "Tu avance se guarda en la nube: entra con el mismo correo desde cualquier equipo o celular." :
     "Tu cuenta y tu avance se guardan en este navegador. Usa siempre el mismo equipo o descarga tu avance.";
   if(NUBE){
-    await new Promise(res => { const s1 = document.createElement("script"); s1.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
-      s1.onload = () => { let n = 0; for(const m of ["auth","firestore"]){ const s = document.createElement("script"); s.src = `https://www.gstatic.com/firebasejs/10.12.2/firebase-${m}-compat.js`; s.onload = () => { if(++n===2) res(); }; s.onerror = res; document.head.appendChild(s); } };
+    await new Promise(res => { const s1 = document.createElement("script"); s1.src = "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js";
+      s1.onload = () => { let n = 0; for(const m of ["auth","firestore"]){ const s = document.createElement("script"); s.src = `https://www.gstatic.com/firebasejs/10.14.1/firebase-${m}-compat.js`; s.onload = () => { if(++n===2) res(); }; s.onerror = res; document.head.appendChild(s); } };
       s1.onerror = res; document.head.appendChild(s1); });
     await Almacen.iniciar();
   }
@@ -743,7 +896,7 @@ $("#i-importar").addEventListener("change", async e => {
     $("#d-total").textContent = BANCO.length;
   }catch(e){ $("#e-ingreso").textContent = "No se pudo cargar el banco de preguntas. Revisa tu conexión y recarga la página."; return; }
   if(fb){
-    fb.auth.onAuthStateChanged(async u => { if(u && !usuario) await abrirSesion({correo:u.email, nombre:u.displayName || u.email.split("@")[0], uid:u.uid}); });
+    fb.auth.onAuthStateChanged(async u => { if(u && !usuario && !ingresando) await abrirSesion({correo:u.email.toLowerCase(), nombre:u.displayName || u.email.split("@")[0], uid:u.uid}); });
   } else {
     const s = leerLS("appol_sesion", null);
     if(s && leerLS("appol_cuentas", {})[s.correo]) await abrirSesion(s);
