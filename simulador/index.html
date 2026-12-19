@@ -896,7 +896,7 @@ $("#i-importar").addEventListener("change", async e => {
     await Almacen.iniciar();
   }
   try{
-    const r = await fetch("preguntas.json"); const d = await r.json();
+    const r = await fetch("preguntas.json?v=1800", {cache: "no-cache"}); const d = await r.json();
     BANCO = d.preguntas; TEMAS = d.temas; for(const q of BANCO) POR_ID.set(q.id, q);
     $("#d-total").textContent = BANCO.length; $("#d-total2").textContent = BANCO.length; $("#d-temas").textContent = Object.keys(TEMAS).length;
   }catch(e){ $("#e-ingreso").textContent = "No se pudo cargar el banco de preguntas. Revisa tu conexión y recarga la página."; return; }
