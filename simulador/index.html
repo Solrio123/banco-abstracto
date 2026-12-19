@@ -252,15 +252,15 @@ th.n,td.n{text-align:right;white-space:nowrap}
   <div class="ing-izq">
     <div class="ing-logo"><img src="img/logo.webp" width="92" height="92" alt="Logo de APPOL PREU"><div><b>APPOL PREU</b><span>Simulador de admisión</span></div></div>
     <h1>Entrena tu <mark>razonamiento abstracto</mark> para el examen de admisión</h1>
-    <p>1000 ejercicios con gráficos: series, matrices, analogías, giros, vistas 3D y atención y concentración, como en la UCE, la UNACH, la UTC, la ESPE y la UTA. Cada respuesta trae su explicación.</p>
+    <p><span id="d-total2">1800</span> ejercicios con gráficos: series, matrices, analogías, giros, vistas 3D, cortes y secciones, y atención y concentración, como en la UCE, la UNACH, la UTC, la ESPE, la UTA y la EPN. Cada respuesta trae su explicación.</p>
     <div class="hoja" aria-hidden="true">
       <b>1</b><span>A</span><span class="x">B</span><span>C</span><span>D</span>
       <b>2</b><span class="x">A</span><span>B</span><span>C</span><span>D</span>
       <b>3</b><span>A</span><span>B</span><span>C</span><span class="x">D</span>
     </div>
     <div class="datos">
-      <div><span class="cifra" id="d-total">1000</span>preguntas</div>
-      <div><span class="cifra">6</span>temas</div>
+      <div><span class="cifra" id="d-total">1800</span>preguntas</div>
+      <div><span class="cifra" id="d-temas">7</span>temas</div>
       <div><span class="cifra">3</span>niveles</div>
     </div>
   </div>
@@ -898,7 +898,7 @@ $("#i-importar").addEventListener("change", async e => {
   try{
     const r = await fetch("preguntas.json"); const d = await r.json();
     BANCO = d.preguntas; TEMAS = d.temas; for(const q of BANCO) POR_ID.set(q.id, q);
-    $("#d-total").textContent = BANCO.length;
+    $("#d-total").textContent = BANCO.length; $("#d-total2").textContent = BANCO.length; $("#d-temas").textContent = Object.keys(TEMAS).length;
   }catch(e){ $("#e-ingreso").textContent = "No se pudo cargar el banco de preguntas. Revisa tu conexión y recarga la página."; return; }
   if(fb){
     fb.auth.onAuthStateChanged(async u => { if(u && !usuario && !ingresando) await abrirSesion({correo:u.email.toLowerCase(), nombre:u.displayName || u.email.split("@")[0], uid:u.uid}); });
